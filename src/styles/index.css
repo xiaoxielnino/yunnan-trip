@@ -1,0 +1,238 @@
+:root {
+  /* Colors */
+  --cream: #fdf8f3;
+  --cream-dark: #f8f0e5;
+  --coral: #ff6b6b;
+  --coral-light: #ff8a8a;
+  --coral-dark: #e55a5a;
+  --teal: #4ecdc4;
+  --teal-light: #7ee8e1;
+  --teal-dark: #3db8b0;
+  --peach: #ffd4a3;
+  --peach-light: #ffe4c4;
+  --gold: #e8b86d;
+  --text-primary: #2d3436;
+  --text-secondary: #636e72;
+  --text-light: #b2bec3;
+  --white: #ffffff;
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-medium: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
+
+  /* Typography */
+  --font-script: 'Dancing Script', cursive;
+  --font-serif: 'Cormorant Garamond', 'Noto Serif SC', serif;
+  --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing */
+  --section-padding: 80px;
+  --container-max: 1200px;
+  --card-radius: 20px;
+  --pill-radius: 50px;
+
+  /* Timeline */
+  --timeline-width: 4px;
+  --timeline-node-size: 48px;
+  --card-width: 480px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--cream);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* Container */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Section titles */
+.section-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--coral);
+  margin-bottom: 16px;
+}
+
+.section-kicker span:first-child {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+
+.section-title .accent {
+  color: var(--teal);
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--teal), transparent);
+}
+
+.section-divider .icon {
+  font-size: 20px;
+}
+
+/* Common card styles */
+.card {
+  background: var(--white);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* Pills */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: var(--pill-radius);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.pill .icon {
+  font-size: 14px;
+}
+
+/* Budget item card */
+.budget-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 16px;
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  min-width: 100px;
+}
+
+.budget-card .icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream);
+  border-radius: 12px;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.budget-card .label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.budget-card .price {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--coral);
+}
+
+/* Tab buttons */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: var(--pill-radius);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--coral), var(--coral-light));
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+}
+
+.tab-btn:not(.active) {
+  background: var(--cream);
+  color: var(--text-secondary);
+}
+
+.tab-btn:not(.active):hover {
+  background: var(--cream-dark);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 48px;
+    --card-width: 100%;
+  }
+}

@@ -1,0 +1,136 @@
+.budget {
+  padding: var(--section-padding) 0;
+  background: var(--cream);
+}
+
+.budget-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+
+.budget-title .icon {
+  font-size: 28px;
+}
+
+.budget-note {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+}
+
+.budget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 16px;
+  max-width: 900px;
+  margin: 0 auto 32px;
+}
+
+.budget-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 12px;
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.budget-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-medium);
+}
+
+.budget-card .icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--cream) 0%, var(--peach-light) 100%);
+  border-radius: 14px;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.budget-card .label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.budget-card .price {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--coral);
+}
+
+.budget-card .note {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+.budget-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(78, 205, 196, 0.1) 0%, rgba(255, 107, 107, 0.1) 100%);
+  border-radius: var(--card-radius);
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.total-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.total-price {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--coral);
+}
+
+.total-note {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .budget-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .budget-card {
+    padding: 16px 10px;
+  }
+
+  .budget-card .icon {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  .budget-total {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+
+  .total-price {
+    font-size: 24px;
+  }
+}
